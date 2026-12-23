@@ -1,4 +1,4 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -24,7 +24,7 @@ BDEPEND="app-text/asciidoc
 # tangd does not explicity link against jansson, but it does use it. Because dev-libs/jose
 # uses jansson too, it just happens to work
 DEPEND="dev-libs/jansson
-	dev-libs/jose
+	>=dev-libs/jose-16
 	net-libs/llhttp
 "
 RDEPEND="
@@ -38,6 +38,7 @@ RESTRICT="!test? ( test )"
 src_configure() {
 	local emesonargs=(
 		"--localstatedir=/var"
+		"-Dpqc=enabled"
 	)
 	meson_src_configure
 }
@@ -59,7 +60,7 @@ pkg_postinst() {
 		elog "app-crypt/tang has switched to using upstream systemd scripts which are socket activated"
 		elog "Disable the current unit with \"systemctl disable --now tangd.service\""
 		elog
-		elog "THe socket-activated unit listens on port 80 by default. To change the listening port,"
+		elog "The socket-activated unit listens on port 80 by default. To change the listening port,"
 		elog "create an override unit using \"systemctl edit tangd.socket\""
 	fi
 }
